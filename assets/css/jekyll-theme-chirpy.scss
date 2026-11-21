@@ -8,12 +8,14 @@
 ';
 
 /* append your custom style below */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&family=Source+Sans+3:ital,wght@0,300..800;1,300..800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Parastoo:wght@400..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
 :root {
-  --font-display: 'Noto Naskh Arabic', 'Newsreader', Georgia, serif;
-  --font-sans: 'Vazirmatn', 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'IBM Plex Mono', 'Vazirmatn', ui-monospace, monospace;
+  --font-display: 'Parastoo', Georgia, serif;
+  --font-sans: 'Parastoo', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', 'Parastoo', ui-monospace, monospace;
+  --bs-font-sans-serif: 'Parastoo', Georgia, serif;
+  --bs-body-font-family: 'Parastoo', Georgia, serif;
 }
 
 html,
