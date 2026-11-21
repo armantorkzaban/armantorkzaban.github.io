@@ -23,7 +23,28 @@ end
 # duplicate header banners on post articles (preview_only: true).
 #
 
+# 0. Auto-detect RTL / Persian posts early so index/home and layouts see post.rtl
+Jekyll::Hooks.register :posts, :post_init do |post|
+  raw_content = post.content.to_s
+  raw_title = post.data['title'].to_s
+
+  if post.data['rtl'].nil?
+    if raw_content.include?('dir="rtl"') || raw_content.include?("dir='rtl'") || raw_title.match?(/[\u0600-\u06FF]/)
+      post.data['rtl'] = true
+    end
+  end
+end
+
 Jekyll::Hooks.register :posts, :pre_render do |post, payload|
+  raw_content = post.content.to_s
+  raw_title = post.data['title'].to_s
+
+  if post.data['rtl'].nil?
+    if raw_content.include?('dir="rtl"') || raw_content.include?("dir='rtl'") || raw_title.match?(/[\u0600-\u06FF]/)
+      post.data['rtl'] = true
+    end
+  end
+
   slug = post.data['slug'] || (post.respond_to?(:slug) ? post.slug : nil) || (post.respond_to?(:basename_without_ext) ? post.basename_without_ext.sub(/^\d{4}-\d{2}-\d{2}-/, '') : File.basename(post.relative_path, ".*"))
 
   # 1. Attach OG preview image

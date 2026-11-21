@@ -79,9 +79,13 @@
         <article class="col">
           <a href="{{ post.url | relative_url }}" class="post-preview card h-100">
             <div class="card-body">
+              {% assign is_rtl = post.rtl %}
+              {% if is_rtl == nil and post.content contains 'dir="rtl"' %}
+                {% assign is_rtl = true %}
+              {% endif %}
               {% include datetime.html date=post.date lang=include.lang %}
-              <h4 class="pt-0 my-2">{{ post.title }}</h4>
-              <div class="text-muted">
+              <h4 class="pt-0 my-2" dir="{% if is_rtl %}rtl{% else %}auto{% endif %}">{{ post.title }}</h4>
+              <div class="text-muted" dir="{% if is_rtl %}rtl{% else %}auto{% endif %}">
                 <p>{% include post-description.html %}</p>
               </div>
             </div>

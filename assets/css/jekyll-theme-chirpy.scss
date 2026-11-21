@@ -41,6 +41,8 @@ h6,
 [dir='rtl'],
 :lang(fa),
 [lang='fa'] {
+  direction: rtl;
+  text-align: right;
   line-height: 1.95;
   font-family: var(--font-sans);
 

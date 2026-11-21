@@ -14,11 +14,16 @@ script_includes:
 
 {% include toc-status.html %}
 
-<article class="px-1" data-toc="{{ enable_toc }}">
+{% assign is_rtl = page.rtl %}
+{% if is_rtl == nil and content contains 'dir="rtl"' %}
+  {% assign is_rtl = true %}
+{% endif %}
+
+<article class="px-1" data-toc="{{ enable_toc }}"{% if is_rtl %} data-rtl="true"{% endif %}>
   <header>
-    <h1 data-toc-skip>{{ page.title }}</h1>
+    <h1 data-toc-skip dir="{% if is_rtl %}rtl{% else %}auto{% endif %}">{{ page.title }}</h1>
     {% if page.description %}
-      <p class="post-desc fw-light mb-4">{{ page.description }}</p>
+      <p class="post-desc fw-light mb-4" dir="{% if is_rtl %}rtl{% else %}auto{% endif %}">{{ page.description }}</p>
     {% endif %}
 
     <div class="post-meta text-muted">

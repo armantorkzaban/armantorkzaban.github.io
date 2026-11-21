@@ -76,9 +76,13 @@ refactor: true
 
         <div class="col-md-{{ card_body_col }}">
           <div class="card-body d-flex flex-column">
-            <h1 class="card-title my-2 mt-md-0">{{ post.title }}</h1>
+            {% assign is_rtl = post.rtl %}
+            {% if is_rtl == nil and post.content contains 'dir="rtl"' %}
+              {% assign is_rtl = true %}
+            {% endif %}
+            <h1 class="card-title my-2 mt-md-0" dir="{% if is_rtl %}rtl{% else %}auto{% endif %}">{{ post.title }}</h1>
 
-            <div class="card-text content mt-0 mb-3">
+            <div class="card-text content mt-0 mb-3" dir="{% if is_rtl %}rtl{% else %}auto{% endif %}">
               <p>{% include post-description.html %}</p>
             </div>
 
